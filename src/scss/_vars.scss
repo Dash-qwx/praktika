@@ -1,0 +1,15 @@
+//Цвета
+$primary-color: #1E2B44;
+$primary-hover: lighten($primary-color, 10%); 
+$transition: all 0.5s ease;
+$dark: #0d1b2a;
+$dark-hover: #1b2b3f;
+
+//Шрифты 
+$font-main: 'Inter';
+$font-size-base: 20px;
+
+//Отступы
+$gap-sm: 0.5rem;
+$gap-md: 1rem;
+$gap-lg: 2rem;

@@ -1,0 +1,7 @@
+// @include font-face("Muller", "MullerRegular", 400, normal);
+@font-face {
+    font-family: 'Muller';
+    src: url('../fonts/MullerRegular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
