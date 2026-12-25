@@ -54,10 +54,22 @@
     flex-direction: column;
     justify-content: center;
     padding: 8px 24px;
+    cursor: pointer;
+    transition: background 0.2s ease;
 
     &:not(:last-of-type) {
         border-right: 1px solid #e4e8ee;
         border-bottom: none;
+    }
+
+    &:hover {
+        background: #f5f7fa;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $dark;
+        outline-offset: -2px;
+        border-radius: 12px;
     }
 }
 

@@ -1,4 +1,5 @@
 .directions {
+    scroll-margin-top: 80px;
     padding: 80px 0;
     background: #F5F5F5;
 
@@ -11,11 +12,7 @@
 
     &__title {
         font-size: 32px;
-    }
-
-    &__all {
-        color: $dark;
-        text-decoration: none;
+        color: $primary-color;
     }
 
     &__grid {
@@ -30,7 +27,7 @@
     border-radius: 20px;
     overflow: hidden;
 
-     &__slider {
+    &__slider {
         position: relative;
         height: 260px;
     }
@@ -103,25 +100,80 @@
         opacity: 0.9;
     }
 
-    &__btn {
+    &__favorite {
         position: absolute;
-        right: 12px;
-        bottom: 14px;
-        z-index: 1;
+        top: 12px;
+        left: 12px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         width: 36px;
         height: 36px;
+        padding: 0;
+        color: #fff;
+        background: rgba(13, 27, 42, 0.35);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        transition: color 0.2s ease, background 0.2s ease;
+
+        svg {
+            display: block;
+            width: 19px;
+            height: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            background: rgba(13, 27, 42, 0.5);
+
+            svg {
+                transform: scale(1.12);
+            }
+        }
+
+        &.is-active {
+            color: #ff4d6d;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+    }
+
+    &__arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         border: none;
         background: rgba(255, 255, 255, 0.9);
         cursor: pointer;
+        z-index: 3;
+        font-size: 16px;
+        color: $primary-color;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 16px;
-        color: $primary-color;
+
+        &--prev {
+            left: 10px;
+        }
+
+        &--next {
+            right: 10px;
+        }
+
+        &:hover {
+            background: #fff;
+        }
     }
 }
-
 
 @media (max-width: 1024px) {
     .directions__grid {

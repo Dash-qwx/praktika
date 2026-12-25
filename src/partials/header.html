@@ -7,32 +7,22 @@
 
       <ul class="nav-menu">
         <li>
-          <a href="#" class="nav-link">
+          <a href="#directions" class="nav-link">
             Направления
             <svg class="nav-link__icon" width="10" height="6" viewBox="0 0 10 6" fill="none">
               <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </a>
         </li>
-        <li><a href="#">Туры</a></li>
-        <li><a href="#">О нас</a></li>
-        <li><a href="#">Отзывы</a></li>
-        <li><a href="#">Контакты</a></li>
+        <li><a href="#about" class="nav-link">О нас</a></li>
+        <li><a href="#about" class="nav-link">Контакты</a></li>
       </ul>
-
-      <div class="nav-right">
-        <a href="#favorite" class="header__link">
-          <img src="../img/heart.svg" alt="Избранное">
-        </a>
-
-        <button class="cta-btn">
-          Подобрать тур
-          <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-            <path d="M1 5h11M8.5 1.5L12 5l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="nav-right">
+        <button class="header__link" id="favorites-open" type="button" aria-label="Избранные туры" aria-haspopup="dialog">
+          <img src="img/heart.svg" alt="">
+          <span class="header__favorite-count" id="favorites-count" hidden>0</span>
         </button>
-
-        <button class="burger" type="button" aria-label="Открыть меню">
+        <button class="burger" type="button" aria-label="Открыть меню" aria-controls="menu-drawer" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -41,3 +31,23 @@
     </nav>
   </div>
 </header>
+
+<div class="menu-drawer" id="menu-drawer" aria-hidden="true" inert>
+  <div class="menu-drawer__overlay" data-drawer-close></div>
+
+  <aside class="menu-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+    <button class="menu-drawer__close" type="button" data-drawer-close aria-label="Закрыть меню">×</button>
+
+    <h2 class="menu-drawer__title" id="menu-drawer-title">Меню сайта</h2>
+
+    <a class="menu-drawer__logo" href="#" data-drawer-link>
+      <img src="img/Frame 1.svg" alt="Логотип Путешествие мечты">
+    </a>
+
+    <nav class="menu-drawer__nav" aria-label="Основная навигация">
+      <a class="menu-drawer__link" href="#directions" data-drawer-link>Направления</a>
+      <a class="menu-drawer__link" href="#about" data-drawer-link>О нас</a>
+      <a class="menu-drawer__link" href="#contacts" data-drawer-link>Контакты</a>
+    </nav>
+  </aside>
+</div>

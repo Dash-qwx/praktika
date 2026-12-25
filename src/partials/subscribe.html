@@ -1,14 +1,28 @@
 <section class="subscribe">
     <div class="container">
         <div class="subscribe__banner">
+            <div class="subscribe__deco">
+  <svg class="subscribe__trail" viewBox="0 0 300 210" fill="none" aria-hidden="true">
+  <path d="M6 197 C 45 168, 95 128, 145 92"
+        stroke="#fff" stroke-width="7" stroke-linecap="round"
+        stroke-dasharray="0.1 16"/>
+</svg>
+
+  <img class="subscribe__plane" src="img/самолет.svg" alt="">
+</div>
             <div>
                 <h2 class="subscribe__title">Следите за нами</h2>
                 <p class="subscribe__text">Будьте в курсе горящих туров, акций и путешествий мечты!</p>
             </div>
-            <form class="subscribe__form" action="#">
-                <input class="subscribe__input" type="email" placeholder="Ваш e-mail">
-                <button class="btn" type="submit">Подписаться →</button>
-            </form>
+            <div class="subscribe__action">
+                <form class="subscribe__form" action="#" novalidate>
+                    <input class="subscribe__input" type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail">
+                    <button class="btn" type="submit">Отправить →</button>
+                </form>
+                <p class="subscribe__message" id="subscribe-message" role="status" aria-live="polite" hidden>
+                    Сообщение отправлено
+                </p>
+            </div>
         </div>
     </div>
 </section>

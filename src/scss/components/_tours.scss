@@ -1,0 +1,67 @@
+.tours {
+    scroll-margin-top: 80px;
+    padding: 80px 0;
+    background: $primary-color;
+    color: #fff;
+
+    &__title {
+        font-size: 32px;
+        margin: 0 0 8px;
+        color: #fff;
+    }
+
+    &__text {
+        margin: 0 0 32px;
+        opacity: 0.85;
+    }
+
+    &__form {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+        background: #fff;
+        border-radius: 20px;
+        padding: 24px;
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 220px;
+        color: $dark;
+
+        span {
+            font-size: 14px;
+        }
+
+        select,
+        input {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+    }
+
+    &__submit {
+        padding: 12px 28px;
+        border: none;
+        border-radius: 10px;
+        background: $primary-color;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}
+
+.card.is-target {
+    outline: 3px solid $primary-color;
+    outline-offset: 3px;
+}

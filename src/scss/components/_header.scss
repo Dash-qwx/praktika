@@ -1,11 +1,10 @@
-
 .header {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 14px 0;
+    padding: 8px 0;
     // Полупрозрачная светлая полоса поверх фото, как на макете
     background: rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(6px);
@@ -19,6 +18,7 @@
 }
 
 .navbar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -27,15 +27,18 @@
 
 // Логотип: иконка + подпись в две строки
 .logo {
+    position: relative;
+    top: 5px;
     display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
     color: $primary-color;
-    
+
     img {
-       margin-top: 10px;
-       display: block;
+        display: block;
+        width: 145px;
+        height: auto;
     }
 }
 
@@ -46,15 +49,18 @@
     color: $primary-color;
 }
 
-// Меню
+// Меню — жёстко по центру шапки
 .nav-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     display: flex;
     align-items: center;
-    gap: 36px;
-    list-style: none;
+    gap: 38px;
     margin: 0;
     padding: 0;
-    color: #dc1212;
+    list-style: none;
+    transform: translate(-50%, -50%);
 
     a {
         color: $primary-color;
@@ -64,44 +70,88 @@
 .nav-link {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    color: $primary-color;
+    gap: 6px;
+    padding: 6px 12px;
+    color: rgba(30, 43, 68, 0.85);
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;
-    opacity: 0.85;
-    transition: opacity 0.3s ease;
+    line-height: 1;
+    white-space: nowrap;
+    background: transparent;
+    transition: color 0.25s ease;
 
-        &:hover {
-            opacity: 1;
-        }
+    &:hover {
+        color: #5a7fb5;
     }
 
+    &:focus-visible {
+        outline: 2px solid $dark;
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
 .nav-link__icon {
+    flex-shrink: 0;
     margin-top: 1px;
 }
 
-//Правая часть шапки
+// Правая часть шапки
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 20px;
 }
 
 .header__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
+    padding: 0;
     flex-shrink: 0;
+    color: $primary-color;
+    background: transparent;
+    border: none;
     text-decoration: none;
+    cursor: pointer;
 
     img {
         width: 100%;
         height: 24px;
         display: block;
         object-fit: contain;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $dark;
+        outline-offset: 2px;
+        border-radius: 50%;
+    }
+}
+
+.header__favorite-count {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: #ff4d6d;
+    border-radius: 999px;
+
+    &[hidden] {
+        display: none;
     }
 }
 
@@ -113,6 +163,7 @@
     height: 44px;
     background: $dark;
     color: #fff;
+    text-decoration: none;
     border: none;
     padding: 0 22px;
     border-radius: 999px;
@@ -129,7 +180,7 @@
     }
 }
 
-//Кнопка-бургер
+// Кнопка-бургер
 .burger {
     display: inline-flex;
     flex-direction: column;
@@ -142,7 +193,6 @@
     margin: 0;
     background: transparent;
     border: none;
-    border-radius: 50%;
     cursor: pointer;
     flex-shrink: 0;
 
@@ -154,9 +204,8 @@
         border-radius: 999px;
         transition: transform 0.25s ease, opacity 0.2s ease;
     }
-}
 
-// Состояние, когда меню открыто (крестик)
+    // Состояние, когда меню открыто (крестик)
     &.is-open {
         span:nth-child(1) {
             transform: translateY(7px) rotate(45deg);
@@ -168,8 +217,9 @@
             transform: translateY(-7px) rotate(-45deg);
         }
     }
+}
 
-//Адаптив: меню и кнопка прячутся, бургер остается
+// Адаптив: меню и кнопка прячутся, бургер остается
 @media (max-width: 900px) {
     .nav-menu {
         display: none;
@@ -184,6 +234,7 @@
             background: #fff;
             padding: 20px;
             gap: 20px;
+            transform: none;
             box-shadow: 0 10px 20px rgba(132, 181, 232, 0.1);
 
             .nav-link {
@@ -193,12 +244,23 @@
         }
     }
 
-.cta-btn {
-    display: none;
-  }
+    .cta-btn {
+        display: none;
+    }
+
+    // На мобильных поля поиска становятся колонкой
+    .search-field:not(:last-of-type)::after {
+        display: none; // вертикальные разделители убираем
+    }
+
+    .search-field:not(:last-of-type) {
+        border-bottom: 1px solid #e4e8ee;
+        padding-bottom: 16px;
+    }
 }
+
 .nav-menu a {
-    color: #1E2B44;
+    color: rgba(30, 43, 68, 0.85);
 }
 
 // Сердечко
@@ -213,34 +275,3 @@
     justify-content: space-between;
     padding: 20px 0;
 }
-
-.header__btn {
-    border-radius: 50%;   // капсула
-    // остальные свойства не трогай
-}
-
-.search-field {
-    flex: 1;
-    position: relative;
-
-    // Разделители между полями — одинаковой высоты
-    &:not(:last-of-type)::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 1px;
-        height: 32px;
-        background: #e4e8ee;
-    }
-}
-
-.search-field:not(:last-of-type)::after {
-        display: none;                 // вертикальные убираем
-    }
-
-    .search-field:not(:last-of-type) {
-        border-bottom: 1px solid #e4e8ee;
-        padding-bottom: 16px;
-    }

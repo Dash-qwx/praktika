@@ -7,5 +7,48 @@
 // подключения компонентов страницы
 @import "./components/header";
 @import "./components/hero";
-@import "./components/why-us";
 @import "./components/directions";
+@import "./components/why-us";
+@import "./components/subscribe";
+@import "./components/footer";
+@import './components/search-modal';
+@import './components/favorites-modal';
+@import "./components/menu-drawer";
+
+/* откат случайного размета страницы в колонки */
+.site-container { display: block !important; }
+.page__body { display: block !important; }
+
+/* полная зачистка случайного размета */
+.site-container {
+  display: block !important;
+  columns: auto !important;
+  column-gap: normal !important;
+}
+
+.page__body {
+  display: block !important;
+  columns: auto !important;
+}
+
+main {
+  display: block !important;
+}
+
+.footer,
+.subscribe {
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+}
+
+/* аварийное отключение многоколоночности */
+html,
+.page,
+.page__body,
+.site-container,
+main {
+  columns: auto !important;
+  column-count: auto !important;
+  display: block !important;
+}
